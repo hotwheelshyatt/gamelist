@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 60px 24px;
+    min-height: 100vh;
+
+    font-family: 'Inter', sans-serif;
+    color: #e4e4e7;
+
+    background:
+        radial-gradient(circle at top left, #1e1b4b55, transparent 40%),
+        #0c0c0f;
+}
+
+/* Main heading */
+h1 {
+    max-width: 850px;
+    margin: 0 auto 12px;
+
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -2px;
+
+    color: #ffffff;
+}
+
+/* Description */
+p {
+    max-width: 850px;
+    margin: 0 auto 40px;
+
+    color: #a1a1aa;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* Game list */
+ol {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 0;
+
+    list-style: none;
+    counter-reset: games;
+}
+
+/* Individual games */
+ol li {
+    counter-increment: games;
+
+    position: relative;
+    margin-bottom: 12px;
+    padding: 22px 24px 22px 70px;
+
+    background: #18181b;
+    border: 1px solid #27272a;
+    border-radius: 14px;
+
+    color: #e4e4e7;
+    font-size: 1.05rem;
+    font-weight: 500;
+
+    transition: all 0.2s ease;
+}
+
+/* Number */
+ol li::before {
+    content: counter(games);
+
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 8px;
+    background: #27272a;
+
+    color: #a78bfa;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* Hover */
+ol li:hover {
+    transform: translateX(5px);
+    background: #202024;
+    border-color: #6366f1;
+
+    box-shadow: 0 4px 25px #6366f115;
+}
+
+ol li:hover::before {
+    background: #6366f1;
+    color: white;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    body {
+        padding: 40px 16px;
+    }
+
+    ol li {
+        padding: 18px 18px 18px 58px;
+        font-size: 0.95rem;
+    }
+
+    ol li::before {
+        left: 18px;
+    }
+
+    h1 {
+        letter-spacing: -1px;
+    }
+}
+
+/* Links inside the game list only */
+ol li a {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 8px;
+
+    color: #ddd6fe;
+    background: #312554;
+    border: 1px solid #514080;
+
+    text-decoration: none;
+    font-weight: 700;
+
+    transition: all 0.2s ease;
+}
+
+ol li a:hover {
+    background: #6d28d9;
+    border-color: #a78bfa;
+    color: #ffffff;
+
+    transform: translateX(4px);
+    box-shadow: 0 0 15px #8b5cf644;
+}
+
+ol li a:visited {
+    color: #c4b5fd;
+}
+
+ol li a:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 3px;
+}
+
+/* Regular paragraph links */
+p a {
+    color: #67e8f9;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #0891b2;
+    text-underline-offset: 3px;
+
+    transition: all 0.2s ease;
+}
+
+p a:hover {
+    color: #ffffff;
+    text-decoration-color: #ffffff;
+    text-shadow: 0 0 8px #67e8f955;
+}
+
+p a:visited {
+    color: #a5b4fc;
+}
+
+p a:focus-visible {
+    outline: 2px solid #67e8f9;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
